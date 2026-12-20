@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Luna | Coffee & Good Company</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f3eb;color:#38271f}
+nav{padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font: bold 27px Georgia}
+nav a{color:#38271f;text-decoration:none;margin-left:15px}
+.hero{min-height:480px;padding:100px 8%;color:white;background:linear-gradient(90deg,#241811cc,#24181144),url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1400') center/cover}
+.hero h1{font:60px Georgia;max-width:500px;margin:20px 0}
+.hero p{margin-bottom:25px}
+.btn{display:inline-block;background:#a65d40;color:white;padding:13px 22px;text-decoration:none;border:0;border-radius:3px}
+section{padding:65px 8%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font:40px Georgia}
+.filters{text-align:center;margin-bottom:25px}
+.filters button{padding:10px 15px;margin:4px;border:1px solid #38271f;background:transparent;border-radius:20px}
+.filters button.active{background:#38271f;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:900px;margin:auto}
+.card{background:white;overflow:hidden;border-radius:5px}
+.card img{width:100%;height:200px;object-fit:cover}
+.info{padding:17px}
+.info h3{font:23px Georgia}
+.info p{color:#75685e;font-size:14px;margin:7px 0}
+.price{color:#a65d40;font-weight:bold}
+.about{background:#e9e0d4;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.about img{width:100%}
+.about h2{font:40px Georgia;margin-bottom:15px}
+.about p{line-height:1.7;color:#66564b}
+.visit{text-align:center}
+.visit h2{font:40px Georgia;margin-bottom:15px}
+.visit p{margin:8px;color:#75685e}
+footer{text-align:center;background:#38271f;color:white;padding:30px}
+footer p{font-size:13px;margin-top:8px;color:#ddd}
+@media(max-width:600px){
+ .hero h1{font-size:45px}
+ .grid,.about{grid-template-columns:1fr}
+ nav a{font-size:12px;margin-left:7px}
+ section{padding:45px 6%}
+}
+</style>
+</head>
+<body>
+<div style="text-align:center;background:#eee2d2;padding:8px;font-size:11px">FICTIONAL PORTFOLIO DEMO</div>
+<nav>
+<div class="logo">Café Luna.</div>
+<div><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#visit">Visit</a></div>
+</nav>
+<header class="hero" id="home">
+<p>COFFEE · FOOD · GOOD COMPANY</p>
+<h1>A little corner of comfort.</h1>
+<p>Fresh coffee, delicious food and moments worth remembering.</p>
+<a href="#menu" class="btn">Explore Our Menu</a>
+</header>
+<section id="menu">
+<div class="heading"><h2>Our Menu</h2><p>Something for every craving.</p></div>
+<div class="filters">
+<button class="active" data-filter="all">All</button>
+<button data-filter="coffee">Coffee</button>
+<button data-filter="food">Food</button>
+<button data-filter="dessert">Desserts</button>
+</div>
+<div class="grid">
+<div class="card" data-category="coffee">
+<img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" alt="Iced coffee">
+<div class="info"><h3>Iced Latte</h3><p>Espresso with chilled milk.</p><span class="price">₹180 · Sample price</span></div>
+</div>
+<div class="card" data-category="coffee">
+<img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700" alt="Coffee">
+<div class="info"><h3>Cappuccino</h3><p>Rich espresso and silky foam.</p><span class="price">₹160 · Sample price</span></div>
+</div>
+<div class="card" data-category="food">
+<img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=700" alt="Sandwich">
+<div class="info"><h3>Club Sandwich</h3><p>Fresh vegetables and toasted bread.</p><span class="price">₹220 · Sample price</span></div>
+</div>
+<div class="card" data-category="dessert">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Chocolate cake">
+<div class="info"><h3>Chocolate Cake</h3><p>Rich chocolate delight.</p><span class="price">₹190 · Sample price</span></div>
+</div>
+</div>
+</section>
+<section class="about" id="about">
+<img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900" alt="Cafe interior">
+<div><h2>More than just coffee.</h2><p>Café Luna is a fictional café concept built around good food, meaningful conversations and a welcoming atmosphere. Every visit should feel special.</p></div>
+</section>
+<section class="visit" id="visit">
+<h2>Come Say Hello.</h2>
+<p>Sample location: Varanasi, Uttar Pradesh</p>
+<p>Sample hours: 10 AM – 10 PM</p>
+<p>Real contact details to be added after client approval.</p>
+<a class="btn" href="https://wa.me/?text=Hello%20Cafe%20Luna" target="_blank">Enquire on WhatsApp</a>
+</section>
+<footer>
+<h2>Café Luna.</h2>
+<p>Fictional portfolio website concept.</p>
+<p>© 2026 Café Luna Demo</p>
+</footer>
+<script>
+document.querySelectorAll(".filters button").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+const category=button.dataset.filter;
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=category==="all"||card.dataset.category===category?"block":"none";
+});
+});
+});
+</script>
+</body>
+</html>
